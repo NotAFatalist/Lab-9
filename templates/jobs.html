@@ -1,0 +1,104 @@
+{#- Главная страница: сводка по стажу, форма добавления и лента мест работы. -#}
+{% extends "base.html" %}
+
+{% block title %}Лента мест работы — вариант 10{% endblock %}
+
+{% block content %}
+    {#- Блок статистики: количество мест работы, общий и средний стаж. -#}
+    <section class="summary" aria-label="Сводка по стажу">
+        <div class="summary__card">
+            <p class="summary__label">Мест работы</p>
+            <p class="summary__value">{{ jobs_count }}</p>
+        </div>
+        <div class="summary__card summary__card--accent">
+            <p class="summary__label">Общий стаж</p>
+            <p class="summary__value">{{ total_experience }}</p>
+            <p class="summary__hint">всего {{ total_months }} мес.</p>
+        </div>
+        <div class="summary__card">
+            <p class="summary__label">Средний срок</p>
+            <p class="summary__value">{{ average_months }} мес.</p>
+        </div>
+    </section>
+
+    {#- Форма добавления нового места работы: отправляется методом POST на /add. -#}
+    <section class="card">
+        <h2 class="card__title">Добавить место работы</h2>
+        <form class="job-form" action="{{ url_for('jobs.add_job') }}" method="post">
+            <div class="job-form__field">
+                <label for="company">Наименование места работы</label>
+                <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    maxlength="200"
+                    required
+                    autocomplete="organization"
+                    placeholder="Например, ООО «ТехноСофт»">
+            </div>
+            <div class="job-form__field job-form__field--narrow">
+                <label for="term">Срок работы, месяцев</label>
+                <input
+                    type="number"
+                    id="term"
+                    name="term"
+                    min="1"
+                    max="720"
+                    step="1"
+                    required
+                    placeholder="18">
+            </div>
+            <button class="button button--primary" type="submit">Добавить</button>
+        </form>
+        <p class="card__hint">
+            Срок указывается в месяцах: 18 = 1 год 6 месяцев. Общий стаж пересчитывается сразу.
+        </p>
+    </section>
+
+    {#- Лента мест работы, отсортированная от новых записей к старым. -#}
+    <section class="card">
+        <div class="card__head">
+            <h2 class="card__title">Лента мест работы</h2>
+            {#- Кнопка «Clear» — дополнительное задание: очистка ленты одним нажатием. -#}
+            <form
+                class="clear-form"
+                action="{{ url_for('jobs.clear_jobs') }}"
+                method="post"
+                data-confirm="Удалить все записи из ленты?">
+                <button class="button button--danger" type="submit">Clear</button>
+            </form>
+        </div>
+
+        {% if jobs %}
+            <ul class="job-list">
+                {#- Перебираем записи и выводим наименование, срок и долю в общем стаже. -#}
+                {% for job in jobs %}
+                    <li class="job-item">
+                        <div class="job-item__main">
+                            <p class="job-item__company">{{ job.company }}</p>
+                            <p class="job-item__term">
+                                {{ job.term }} мес.{% if job.term >= 12 %} · {{ job.term | experience }}{% endif %}
+                            </p>
+                        </div>
+                        {#- Полоска показывает срок работы относительно самой длинной записи. -#}
+                        <div class="job-item__bar" aria-hidden="true">
+                            <span class="job-item__bar-fill"
+                                  style="width: {{ (job.term / max_term * 100) | round(1) }}%;"></span>
+                        </div>
+                        {#- Удаление одной записи: отдельная форма с методом POST. -#}
+                        <form
+                            class="job-item__delete"
+                            action="{{ url_for('jobs.delete_job', job_id=job.id) }}"
+                            method="post"
+                            data-confirm="Удалить запись «{{ job.company }}»?">
+                            <button class="button button--ghost" type="submit">Удалить</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            {#- Пустое состояние: подсказываем, что делать дальше. -#}
+            <p class="empty">Пока ни одного места работы нет — добавьте первое через форму выше.</p>
+        {% endif %}
+    </section>
+{% endblock %}

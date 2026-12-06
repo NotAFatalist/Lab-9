@@ -1,0 +1,55 @@
+{#- Базовый шаблон: общая «рамка» всех страниц приложения.
+    Здесь задаются фон (через CSS), заголовок вкладки, шапка сайта,
+    блок flash-сообщений, подвал и подключение статики. -#}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {#- Заголовок вкладки браузера; дочерние шаблоны могут его переопределить. -#}
+    <title>{% block title %}Лабораторная работа №9 — список мест работы{% endblock %}</title>
+    {#- Таблица стилей: фон, шапка, карточки, форма и лента записей. -#}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {#- Шапка сайта: название лабораторной, вариант и навигация. -#}
+    <header class="site-header">
+        <div class="site-header__inner">
+            <p class="site-header__eyebrow">Лабораторная работа №9 · Flask + Flask-SQLAlchemy</p>
+            <h1 class="site-header__title">Список мест работы</h1>
+            <p class="site-header__subtitle">
+                Вариант 10 · общий стаж считается по сумме сроков работы
+            </p>
+            {#- Навигация доступна с любой страницы приложения. -#}
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a class="site-nav__link" href="{{ url_for('jobs.index') }}">Лента мест работы</a>
+                <a class="site-nav__link" href="{{ url_for('jobs.about') }}">О работе</a>
+            </nav>
+        </div>
+    </header>
+
+    {#- Основное содержимое конкретной страницы. -#}
+    <main class="page">
+        {#- Flash-сообщения: результат добавления, удаления и очистки ленты. -#}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for category, message in messages %}
+                        <p class="flash flash--{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {#- Подвал: сведения о студенте и варианте. -#}
+    <footer class="site-footer">
+        <p>Дейнекин Эльдар · вариант 10 · лабораторная работа №9</p>
+    </footer>
+
+    {#- Небольшой скрипт: подтверждение перед очисткой ленты. -#}
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

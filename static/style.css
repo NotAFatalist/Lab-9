@@ -1,0 +1,449 @@
+/*- Оформление лабораторной работы №9, вариант 10.
+    Файл задаёт фон страницы, шапку сайта, карточки, форму и ленту записей. -*/
+
+/*- Базовые настройки: сброс отступов, шрифт и цвет текста. -*/
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /*- Фон: полупрозрачная заливка поверх рисунка background.svg,
+        рисунок закреплён, чтобы не «уезжал» при прокрутке. -*/
+    min-height: 100vh;
+    background-color: #e8f0f9;
+    background-image:
+        linear-gradient(160deg, rgba(232, 240, 249, 0.85), rgba(226, 244, 240, 0.82)),
+        url("background.svg");
+    background-repeat: no-repeat, no-repeat;
+    background-size: cover, cover;
+    background-attachment: fixed, fixed;
+    font-family: "Segoe UI", "PT Sans", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1c2b3a;
+    display: flex;
+    flex-direction: column;
+}
+
+/*- Шапка сайта: градиентная плашка с названием лабораторной и навигацией. -*/
+.site-header {
+    background-image: linear-gradient(135deg, #1f3a5f 0%, #2d6a8f 55%, #2f8f83 100%);
+    color: #ffffff;
+    padding: 34px 24px 26px;
+    box-shadow: 0 10px 30px rgba(20, 47, 74, 0.25);
+    border-bottom: 4px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-header__inner {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+/*- Мелкая надпись над заголовком. -*/
+.site-header__eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.site-header__title {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.site-header__subtitle {
+    margin: 8px 0 0;
+    font-size: 0.98rem;
+    opacity: 0.9;
+}
+
+/*- Навигация: ссылки-«таблетки» в шапке. -*/
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.site-nav__link {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+    background-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+}
+
+/*- Основная область страницы. -*/
+.page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+    flex: 1 0 auto;
+}
+
+/*- Карточка — белый блок с содержимым. -*/
+.card {
+    background-color: rgba(255, 255, 255, 0.94);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 22px rgba(23, 52, 82, 0.12);
+    border: 1px solid rgba(31, 58, 95, 0.08);
+}
+
+.card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.card__title {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+    color: #1f3a5f;
+}
+
+.card__head .card__title {
+    margin-bottom: 0;
+}
+
+.card__hint {
+    margin: 12px 0 0;
+    font-size: 0.88rem;
+    color: #52667c;
+}
+
+/*- Блок сводной статистики: три карточки в ряд. -*/
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.summary__card {
+    background-color: rgba(255, 255, 255, 0.94);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 22px rgba(23, 52, 82, 0.12);
+    border: 1px solid rgba(31, 58, 95, 0.08);
+}
+
+/*- Главная карточка со стажем выделена цветом. -*/
+.summary__card--accent {
+    background-image: linear-gradient(135deg, #2d6a8f, #2f8f83);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.summary__label {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.summary__value {
+    margin: 6px 0 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.summary__hint {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    opacity: 0.85;
+}
+
+/*- Форма добавления места работы. -*/
+.job-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.job-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 280px;
+}
+
+/*- Поле срока работы уже, чем поле наименования. -*/
+.job-form__field--narrow {
+    flex: 0 1 190px;
+}
+
+.job-form__field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #3d5570;
+}
+
+/*- Поля ввода: одинаковая рамка, скругление и подсветка при фокусе. -*/
+.job-form input {
+    padding: 10px 12px;
+    border: 1px solid #c3d2e2;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #ffffff;
+    color: #1c2b3a;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.job-form input:focus {
+    outline: none;
+    border-color: #2d6a8f;
+    box-shadow: 0 0 0 3px rgba(45, 106, 143, 0.18);
+}
+
+/*- Кнопки: основная, опасная и «прозрачная». -*/
+.button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button--primary {
+    background-image: linear-gradient(135deg, #2d6a8f, #2f8f83);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(45, 106, 143, 0.28);
+}
+
+.button--danger {
+    background-color: #b3352f;
+    color: #ffffff;
+}
+
+.button--danger:hover {
+    background-color: #972a25;
+}
+
+.button--ghost {
+    background-color: transparent;
+    border-color: #c3d2e2;
+    color: #5a6f86;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+}
+
+.button--ghost:hover {
+    border-color: #b3352f;
+    color: #b3352f;
+}
+
+/*- Лента записей: список без маркеров. -*/
+.job-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/*- Одна запись ленты: наименование, срок, полоска и кнопка удаления. -*/
+.job-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background-color: #f6f9fc;
+    border: 1px solid #e0e9f2;
+}
+
+.job-item__company {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #1f3a5f;
+    overflow-wrap: anywhere;
+}
+
+.job-item__term {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #52667c;
+}
+
+/*- Дорожка и заполнение полоски срока работы. -*/
+.job-item__bar {
+    height: 8px;
+    border-radius: 999px;
+    background-color: #dde7f1;
+    overflow: hidden;
+}
+
+.job-item__bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, #2d6a8f, #2f8f83);
+}
+
+.job-item__delete {
+    margin: 0;
+}
+
+/*- Пустое состояние ленты. -*/
+.empty {
+    margin: 18px 0 0;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px dashed #b7c9dc;
+    background-color: #f6f9fc;
+    color: #52667c;
+    text-align: center;
+}
+
+/*- Flash-сообщения над содержимым страницы. -*/
+.flash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.flash {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border-left: 5px solid;
+    font-size: 0.92rem;
+    background-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(23, 52, 82, 0.1);
+}
+
+.flash--success {
+    border-color: #2f8f83;
+    color: #1f5d55;
+}
+
+.flash--error {
+    border-color: #b3352f;
+    color: #8a2a25;
+}
+
+.flash--info {
+    border-color: #2d6a8f;
+    color: #234f6d;
+}
+
+/*- Список «ключ — значение» на странице «О работе». -*/
+.info-list {
+    margin: 16px 0 0;
+}
+
+.info-list__row {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e6eef6;
+}
+
+.info-list__row:last-child {
+    border-bottom: none;
+}
+
+.info-list dt {
+    font-weight: 600;
+    color: #3d5570;
+}
+
+.info-list dd {
+    margin: 0;
+    color: #1c2b3a;
+}
+
+/*- Список маршрутов на странице «О работе». -*/
+.route-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #3d5570;
+}
+
+.route-list li {
+    margin-bottom: 6px;
+}
+
+.route-list code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background-color: #eef4fa;
+    color: #1f3a5f;
+    font-size: 0.88rem;
+}
+
+/*- Подвал страницы. -*/
+.site-footer {
+    padding: 18px 24px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #52667c;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid #dbe6f0;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/*- Адаптивность: на узких экранах перестраиваем сетки в одну колонку. -*/
+@media (max-width: 760px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .job-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .job-item__bar {
+        grid-column: 1 / -1;
+    }
+
+    .info-list__row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

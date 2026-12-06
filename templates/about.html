@@ -1,0 +1,46 @@
+{#- Страница «О работе»: справка по лабораторной, варианту и модели данных. -#}
+{% extends "base.html" %}
+
+{% block title %}О работе — лабораторная №9{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h2 class="card__title">О работе</h2>
+        <p class="card__hint">{{ info.lab }}</p>
+
+        {#- Таблица со основными сведениями о выполненной работе. -#}
+        <dl class="info-list">
+            <div class="info-list__row">
+                <dt>Вариант</dt>
+                <dd>{{ info.variant }}</dd>
+            </div>
+            <div class="info-list__row">
+                <dt>Студент</dt>
+                <dd>{{ info.student }}</dd>
+            </div>
+            <div class="info-list__row">
+                <dt>Стек</dt>
+                <dd>{{ info.stack }}</dd>
+            </div>
+            <div class="info-list__row">
+                <dt>Поля базы данных</dt>
+                <dd>{{ info.fields }}</dd>
+            </div>
+            <div class="info-list__row">
+                <dt>Как считается стаж</dt>
+                <dd>{{ info.total_rule }}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">Маршруты приложения</h2>
+        <ul class="route-list">
+            <li><code>GET /</code> — лента мест работы и форма добавления</li>
+            <li><code>POST /add</code> — сохранение новой записи</li>
+            <li><code>POST /delete/&lt;id&gt;</code> — удаление одной записи</li>
+            <li><code>POST /clear</code> — очистка ленты кнопкой «Clear»</li>
+            <li><code>GET /about</code> — эта справочная страница</li>
+        </ul>
+    </section>
+{% endblock %}
